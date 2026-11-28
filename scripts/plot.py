@@ -234,7 +234,7 @@ def fig2_4(p):
 
 
 def fig2_5(p):
-    """그림 2-5: 링 칸 수에 따른 공유 메모리 처리량 (1단계 추가 실험 E1, 클라이언트 1)"""
+    """그림 2-5: 링 칸 수에 따른 공유 메모리 처리량 (1단계 추가 실험 A, 클라이언트 1)"""
     ring = {}
     for name, q in [("e1_q16", 16), ("e1_q256", 256)]:
         for r in read_csv(f"{P1_EXTRA}/{name}/shm_summary.csv"):
@@ -252,7 +252,7 @@ def fig2_5(p):
     ax.set_xticks(range(len(sizes)), [SIZE_NAME[s] for s in sizes])
     ax.set_xlabel("메시지 크기 (클라이언트 1)")
     ax.set_ylabel("처리량 (백만 msg/s, 30회 중앙값)")
-    ax.set_title("1단계 추가 실험 E1: 링 칸 수")
+    ax.set_title("1단계 추가 실험 A: 링 칸 수")
     ax.set_ylim(0, 1.9)
     ax.legend(fontsize=9, ncol=4, loc="upper center")
     ax.grid(alpha=0.3, axis="y")
