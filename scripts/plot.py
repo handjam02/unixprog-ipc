@@ -389,8 +389,8 @@ def fig6_5(agg):
     save(fig, "fig6-5")
 
 
-def fig6_6():
-    """그림 6-6: E1 클라이언트별 통계 락 범위 (클라이언트별 mutex vs 테이블 mutex 1개), 클라이언트 8"""
+def fig6_7():
+    """그림 6-7: E1 클라이언트별 통계 락 범위 (클라이언트별 mutex vs 테이블 mutex 1개), 클라이언트 8"""
     per, table = aggregate(exp_dir("e1_per")), aggregate(exp_dir("e1_table"))
     conds = [("stats", 4096), ("stats", 262144), ("norm", 4096), ("norm", 262144)]
     fig, axes = plt.subplots(2, 4, figsize=(18, 8))
@@ -417,12 +417,12 @@ def fig6_6():
     handles, labels = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(f"{OUT}/fig6-6.png", dpi=150)
+    fig.savefig(f"{OUT}/fig6-7.png", dpi=150)
     plt.close(fig)
 
 
-def fig6_7():
-    """그림 6-7: E2 전체 통계 락 종류(rwlock / mutex)와 쓰기 간격 K, 통계 모드 클라이언트 8"""
+def fig6_8():
+    """그림 6-8: E2 전체 통계 락 종류(rwlock / mutex)와 쓰기 간격 K, 통계 모드 클라이언트 8"""
     K = [1, 8, 64]
     runs = {(lock, k): aggregate(exp_dir(f"e2_{lock}_k{k}")) for lock in ["rw", "mx"] for k in K}
     lock_name = {"rw": "읽기-쓰기 락", "mx": "뮤텍스"}
@@ -450,11 +450,11 @@ def fig6_7():
             ax.set_ylim(bottom=0)
             ax.grid(alpha=0.3)
             ax.legend(fontsize=8)
-    save(fig, "fig6-7")
+    save(fig, "fig6-8")
 
 
-def fig6_8():
-    """그림 6-8: E5 개선 전후 (공유 메모리, 정규화 모드). 기본판 vs 제자리 처리"""
+def fig6_9():
+    """그림 6-9: E5 개선 전후 (공유 메모리, 정규화 모드). 기본판 vs 제자리 처리"""
     d = {"base": exp_dir("e5_base"), "inplace": exp_dir("e5_inplace")}
     a = {k: aggregate(v) for k, v in d.items()}
     sv = {k: server(v) for k, v in d.items()}
@@ -482,11 +482,11 @@ def fig6_8():
             clients_axis(ax)
             ax.set_ylim(bottom=0)
     axes[0][0].legend(fontsize=8)
-    save(fig, "fig6-8")
+    save(fig, "fig6-9")
 
 
-def fig6_9():
-    """그림 6-9 (새로 추가): E3 워커 수, 정규화 256KB 클라이언트 8"""
+def fig6_6():
+    """그림 6-6: E3 워커 수, 정규화 256KB 클라이언트 8"""
     W = [1, 2, 4, 8]
     a = {w: aggregate(exp_dir(f"e3_w{w}")) for w in W}
     fig, axes = plt.subplots(1, 3, figsize=(18, 4.8))
@@ -517,7 +517,7 @@ def fig6_9():
         ax.set_ylim(bottom=0)
         ax.grid(alpha=0.3)
         ax.legend(fontsize=8)
-    save(fig, "fig6-9")
+    save(fig, "fig6-6")
 
 
 def write_table(agg, srv):
