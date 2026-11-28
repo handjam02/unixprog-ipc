@@ -507,6 +507,13 @@ void client_close(ipc_client_t *c)
     cli_free(c);
 }
 
+void client_abort(ipc_client_t *c)
+{
+    if (!c) return;
+    unlink(c->req_path);                  /* 서버는 연 fd로 계속 쓰다가 우리가 나가면 EOF */
+    unlink(c->rsp_path);
+}
+
 /* ------------------------------------------------------------------ */
 
 void ipc_cleanup(void)

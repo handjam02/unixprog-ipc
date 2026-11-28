@@ -124,6 +124,11 @@ int  client_recv(ipc_client_t *c, app_hdr_t *h, void *buf, size_t cap);
 /* main 스레드, 송수신 스레드 join 뒤. BYE를 보내고 자기 자원(FIFO 등)을 정리한다 */
 void client_close(ipc_client_t *c);
 
+/* 클라이언트 시그널 스레드(SIGINT/SIGTERM). 송수신 스레드가 블로킹된 채로 부르므로
+ * fd나 매핑은 건드리지 않고, 프로세스가 끝난 뒤 남을 이름(FIFO 파일)만 지운다.
+ * 직후 _exit()하면 fd가 닫혀 서버가 EOF(pipe) 또는 pid 확인(shm)으로 슬롯을 정리한다 */
+void client_abort(ipc_client_t *c);
+
 /* ---- 비정상 종료 정리 ----
  * make cleanipc와 server_open이 부른다. 남은 shm, 세마포어, FIFO를 지운다 */
 void ipc_cleanup(void);

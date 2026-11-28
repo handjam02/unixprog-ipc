@@ -7,6 +7,7 @@
 #   make tsan       : 경쟁 상태 검사용 빌드 (-fsanitize=thread), app/*_tsan
 #   make cleanipc   : 비정상 종료로 남은 IPC 자원 삭제 (8.4절 3번)
 #   make clean      : 실행 파일 삭제
+#   make tar        : 제출용 tar (tar-full, tar-test는 아래 참고)
 #
 # 측정은 항상 기본 CFLAGS 빌드로 한다.
 
@@ -65,6 +66,38 @@ cleanipc:
 	@ipcs -m -s -q | grep -Ei '0x0000eaa[6-9]' || echo "7조 key(60070~60073)로 남은 IPC 자원 없음"
 	@echo "--- ls /tmp/osproject_7_* ---"
 	@ls /tmp/osproject_7_* 2>/dev/null || echo "남은 FIFO 없음"
+
+# 제출용 tar (기획서 8.2절). git이 추적하는 파일만 넣어 빌드 결과와 임시 파일이 섞이지 않게 한다.
+#   make tar       : 소스, 스크립트, 예측/판정, 요약 CSV (원자료 .gz 제외)
+#   make tar-full  : 위 + data/app/*/의 원자료 .gz (약 570MB)
+#   make tar-test  : make tar로 만든 파일을 임시 폴더에 풀어 make, 짧은 pipe/shm 실행까지 확인
+TAR_NAME ?= team7_ipc
+TAR_FILE  = $(TAR_NAME).tar.gz
+
+.PHONY: tar tar-full tar-test tar-check-clean
+
+# 목록은 git ls-files(추적 파일), 내용은 작업 폴더. git add 안 한 새 파일은 빠지므로 멈춘다
+tar-check-clean:
+	@u=$$(git ls-files --others --exclude-standard); \
+	  if [ -n "$$u" ]; then echo "git에 추가 안 된 파일이 있어 tar에서 빠짐:"; echo "$$u"; exit 1; fi
+
+tar: tar-check-clean
+	git ls-files | tar czf $(TAR_FILE) --transform 's,^,$(TAR_NAME)/,' -T -
+	@ls -lh $(TAR_FILE)
+
+tar-full: tar-check-clean
+	{ git ls-files; ls data/app/*/*.gz; } | tar czf $(TAR_NAME)_full.tar.gz --transform 's,^,$(TAR_NAME)/,' -T -
+	@ls -lh $(TAR_NAME)_full.tar.gz
+
+tar-test: tar
+	@d=$$(mktemp -d) && tar xzf $(TAR_FILE) -C $$d && cd $$d/$(TAR_NAME) && \
+	  $(MAKE) -s >/dev/null && ls app/server_pipe app/client_pipe app/server_shm app/client_shm >/dev/null && \
+	  echo "빌드 OK ($$d/$(TAR_NAME))" && \
+	  for i in pipe shm; do \
+	    app/server_$$i >/dev/null 2>&1 & s=$$!; sleep 0.5; \
+	    app/client_$$i -s 4K -n 200 -w 10 || { kill -INT $$s; exit 1; }; \
+	    kill -INT $$s; wait $$s; \
+	  done && $(MAKE) -s cleanipc | tail -1 && rm -rf $$d && echo "tar-test 통과"
 
 clean:
 	rm -f $(foreach i,pipe shm,app/server_$(i) app/client_$(i) app/ipcclean_$(i) app/server_$(i)_tsan app/client_$(i)_tsan)

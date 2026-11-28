@@ -33,9 +33,16 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
     ipcclean.c    make cleanipc용 정리 프로그램
   phase1/         1단계 IPC 기초 성능 벤치마크 (pipe_bench, shm_bench)
     results/      1단계 측정 원자료 (CSV, env.txt)
-  predictions/    성능 예측 원문 (구현 전 작성, 커밋 c89eed7)
-  scripts/        응용 측정 스크립트 (run_app.sh, plot.py)
-  data/           응용 측정 결과 CSV
+  predictions/
+    predictions.md  성능 예측 원문 (구현 전 작성, 커밋 c89eed7. 뒤에는 변경 기록만 덧붙임)
+    judgement.md    측정 결과로 예측 P1~P5를 판정한 표와 근거
+  scripts/
+    run_app.sh      응용 측정 (E0와 추가 실험)
+    run_strace.sh   시스템 콜 횟수 측정 (strace -c)
+    strace_sum.py   strace 출력을 청크당 횟수로 요약 (run_strace.sh가 부름)
+    judge_e0.py     E0 결과로 판정용 표 출력
+  data/app/       응용 측정 결과 (실험마다 폴더 하나, 7절)
+  ai_log.md       AI 사용 기록
 
 3. 실행 환경
 --------------------------------------------------------------------------
@@ -61,6 +68,9 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
   make tsan       경쟁 상태 검사용 빌드 (-fsanitize=thread), app/*_tsan
   make cleanipc   비정상 종료로 남은 IPC 자원 삭제 (7절)
   make clean      실행 파일 삭제
+  make tar        제출용 tar: team7_ipc.tar.gz (git이 추적하는 파일. 측정 원자료 .gz 제외)
+  make tar-full   위 + 측정 원자료 .gz (약 570MB): team7_ipc_full.tar.gz
+  make tar-test   make tar 결과를 임시 폴더에 풀어 make하고 pipe/shm을 짧게 실행해 확인
 
 컴파일 옵션: -O2 -g -Wall -Wextra -std=gnu11 -pthread
 측정은 항상 기본 옵션 빌드로 한다. tsan 빌드는 검사용이라 측정에 쓰지 않는다.
@@ -103,7 +113,7 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
 
 스레드 구성
   서버        수신 1, 워커 W(기본 4), 통계 보고 1, 시그널 1
-  클라이언트  생성 1, 송신 1, 수신 1
+  클라이언트  생성 1, 송신 1, 수신 1, 시그널 1
 
 6. 결과 파일
 --------------------------------------------------------------------------
@@ -152,6 +162,20 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
   $ scripts/run_strace.sh         원인 분석용 시스템 콜 횟수 (strace -c -f, 대표 4조건 x pipe/shm, 약 1분)
   결과: data/app/strace_<날짜_시각>/ (조건별 strace -c 출력, summary.csv = 청크당 횟수).
     strace가 실행을 느리게 하므로 여기서 나온 시간 값은 쓰지 않는다.
+
+  보고서에 쓴 실험과 실행 명령 (결과 폴더의 env.txt "실행:" 줄과 같다)
+    E0  기본 64조건          scripts/run_app.sh
+    E1  클라이언트별 통계 락  scripts/run_app.sh -s "4K 256K" -m "stats norm" -c 8 -T e1_per
+                              scripts/run_app.sh -s "4K 256K" -m "stats norm" -c 8 -E "-L table" -T e1_table
+    E2  전체 통계 락과 K     scripts/run_app.sh -s "4K 64K" -m stats -c 8 -E "-G rwlock -K 1" -T e2_rw_k1
+                              (-G rwlock|mutex x -K 1|8|64 의 6가지)
+    E3  워커 수              scripts/run_app.sh -s 256K -m norm -c 8 -E "-t 1" -T e3_w1  (-t 1|2|4|8)
+    E5  shm 제자리 처리      scripts/run_app.sh -i shm -m norm -T e5_base
+                              scripts/run_app.sh -i shm -m norm -E "-X inplace" -T e5_inplace
+    strace                   scripts/run_strace.sh
+  판정표 (predictions/judgement.md의 E0 표)
+  $ python3 scripts/judge_e0.py data/app/e0_20261127_230125
+
   (run_app.sh는 조건마다 서버를 새로 띄워 서버 CPU 시간과 VmHWM이 조건별 값이 되게 하고,
    같은 조건의 pipe와 shm을 연달아 잰다)
 
@@ -165,7 +189,10 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
   공개 FIFO               /tmp/osproject_7_srv
   클라이언트별 FIFO        /tmp/osproject_7_<pid>_req, /tmp/osproject_7_<pid>_rsp
 
-  - 정상 종료: 클라이언트는 BYE를 보내고 자기 FIFO를 지운다. 서버는 Ctrl+C(SIGINT)나
+  - 정상 종료: 클라이언트는 BYE를 보내고 자기 FIFO를 지운다.
+    클라이언트도 Ctrl+C(SIGINT)나 SIGTERM을 받으면 시그널 스레드가 자기 FIFO 파일을 지우고
+    바로 끝난다 (결과는 기록하지 않음, 종료 코드 128+시그널 번호). 서버는 끊긴 클라이언트를
+    pipe는 EOF로, shm은 pid 확인으로 찾아 슬롯을 비우고 계속 다른 클라이언트를 받는다. 서버는 Ctrl+C(SIGINT)나
     SIGTERM을 받으면 시그널 스레드가 종료를 시작하고, 워커를 join한 뒤 자원을 해제한다.
   - 서버는 시작할 때 같은 이름의 남은 자원이 있으면 지우고 새로 만든다.
   - kill -9 등 비정상 종료 뒤에는:

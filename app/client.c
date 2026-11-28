@@ -6,6 +6,7 @@
  *
  * 스레드 (6.2절)
  *   main : 접속, 신호 표 만들기, join, 결과 계산과 저장, client_close
+ *   시그널: SIGINT/SIGTERM을 sigwait로 받아 client_abort() 후 _exit (8.4절)
  *   생성 : 빈 버퍼를 받아 PCM 청크를 채워 내부 큐(ready)에 넣음
  *   송신 : 창(window)에 자리가 나면 송신 시각을 찍고 client_send(), 버퍼는 빈 큐(free)로
  *   수신 : client_recv() -> 시각 -> 순번으로 왕복 시간 기록 -> 검증 -> 창 자리 반납
@@ -24,6 +25,7 @@
 #include <string.h>
 #include <getopt.h>
 #include <pthread.h>
+#include <signal.h>
 #include <unistd.h>
 #include <sys/resource.h>
 
@@ -207,6 +209,20 @@ static void *recv_main(void *arg)
     return NULL;
 }
 
+/* 시그널 스레드 (8.4절). 송수신 스레드는 client_send/recv에 블로킹돼 있을 수 있어
+ * 깨워서 join하지 않는다. 결과는 기록하지 않고, 남을 이름만 지우고 바로 끝낸다 */
+static void *sig_main(void *arg)
+{
+    sigset_t *set = arg;
+    int sig;
+
+    while (sigwait(set, &sig) != 0)
+        ;
+    fprintf(stderr, "client %u: 시그널 %d로 중단. 결과를 기록하지 않음\n", client_id, sig);
+    client_abort(cli);
+    _exit(128 + sig);
+}
+
 /* ------------------------------------------------------------------ */
 
 static void usage(const char *prog)
@@ -307,7 +323,8 @@ static void write_summary(const summary_t *st, double cps, const struct rusage *
 
 int main(int argc, char **argv)
 {
-    pthread_t gen, snd, rcv;
+    pthread_t gen, snd, rcv, sigt;
+    sigset_t sigs;
     struct rusage ru0, ru1;
     summary_t st;
     double cps = 0;
@@ -317,14 +334,21 @@ int main(int argc, char **argv)
     if (opt.outdir && ensure_dir(opt.outdir) < 0)
         return 1;
     signal(SIGPIPE, SIG_IGN);
-    /* TODO(8.4절): 클라이언트 Ctrl+C 처리. 지금은 기본 동작(즉시 종료)이라
-     * pipe 버전은 FIFO가 남을 수 있다 -> make cleanipc */
+    /* 8.4절: SIGINT/SIGTERM은 모든 스레드에서 막고 시그널 스레드만 sigwait로 받는다.
+     * 막는 것은 접속 전에 해야 이후 만드는 스레드가 마스크를 물려받는다 */
+    sigemptyset(&sigs);
+    sigaddset(&sigs, SIGINT);
+    sigaddset(&sigs, SIGTERM);
+    pthread_sigmask(SIG_BLOCK, &sigs, NULL);
 
     cli = client_connect(&client_id);
     if (!cli) {
         fprintf(stderr, "client: client_connect 실패 (서버가 떠 있나요?)\n");
         return 1;
     }
+    /* 접속 중에 온 시그널은 보류됐다가 여기서 바로 처리된다 */
+    pthread_create(&sigt, NULL, sig_main, &sigs);
+    pthread_detach(sigt);
 
     /* 측정 전 준비: 신호 표, 송신 버퍼, 결과 배열 (페이지를 미리 건드림) */
     table = xmalloc_touch(TABLE_SAMPLES * sizeof(int16_t));

@@ -633,6 +633,13 @@ void client_close(ipc_client_t *c)
     free(c);
 }
 
+void client_abort(ipc_client_t *c)
+{
+    /* 지울 이름이 없다. shm과 세마포어는 서버 것이고, 슬롯은 서버가
+     * pid_alive()로 죽은 클라이언트를 찾아 비운다 */
+    (void)c;
+}
+
 /* ------------------------------------------------------------------ */
 
 void ipc_cleanup(void)
