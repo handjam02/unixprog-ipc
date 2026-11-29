@@ -82,11 +82,12 @@ tar-check-clean:
 	  if [ -n "$$u" ]; then echo "git에 추가 안 된 파일이 있어 tar에서 빠짐:"; echo "$$u"; exit 1; fi
 
 tar: tar-check-clean
-	git ls-files | tar czf $(TAR_FILE) --transform 's,^,$(TAR_NAME)/,' -T -
+	git ls-files -z | tar czf $(TAR_FILE) --transform 's,^,$(TAR_NAME)/,' --null -T -
 	@ls -lh $(TAR_FILE)
 
+# -z/--null: 한글 파일 이름을 git이 따옴표로 감싸 내보내지 않게 NUL로 구분
 tar-full: tar-check-clean
-	{ git ls-files; ls data/app/*/*.gz; } | tar czf $(TAR_NAME)_full.tar.gz --transform 's,^,$(TAR_NAME)/,' -T -
+	{ git ls-files -z; ls data/app/*/*.gz | tr '\n' '\0'; } | tar czf $(TAR_NAME)_full.tar.gz --transform 's,^,$(TAR_NAME)/,' --null -T -
 	@ls -lh $(TAR_NAME)_full.tar.gz
 
 tar-test: tar
