@@ -172,7 +172,10 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
     E3  워커 수              scripts/run_app.sh -s 256K -m norm -c 8 -E "-t 1" -T e3_w1  (-t 1|2|4|8)
     E5  shm 제자리 처리      scripts/run_app.sh -i shm -m norm -T e5_base
                               scripts/run_app.sh -i shm -m norm -E "-X inplace" -T e5_inplace
-    strace                   scripts/run_strace.sh
+    E5 번갈아 다시 측정       scripts/run_e5alt.sh 5 10   (64K/256K, 기존판과 제자리 처리를 5회차 번갈아,
+                              회차마다 먼저 재는 판을 바꿈. 결과 data/app/e5alt_r<회차>_<base|inplace>_*)
+                              python3 scripts/e5alt_sum.py   (회차별 변화율, 5회차 중앙값, 순서별 비교)
+    strace                  scripts/run_strace.sh
   판정표 (predictions/judgement.md의 E0 표)
   $ python3 scripts/judge_e0.py data/app/e0_20261127_230125
 

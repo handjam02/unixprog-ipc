@@ -1,0 +1,9 @@
+ipc,mode,size,clients,runs,client_fail,server_chunks,client_sent_sum,match,leftover_ipc,seconds
+shm,norm,64K,1,10,0,11000,11000,1,0,5
+shm,norm,64K,2,10,0,22000,22000,1,0,5
+shm,norm,64K,4,10,0,44000,44000,1,0,7
+shm,norm,64K,8,10,0,88000,88000,1,0,10
+shm,norm,256K,1,10,0,11000,11000,1,0,10
+shm,norm,256K,2,10,0,22000,22000,1,0,13
+shm,norm,256K,4,10,0,44000,44000,1,0,17
+shm,norm,256K,8,10,0,88000,88000,1,0,27

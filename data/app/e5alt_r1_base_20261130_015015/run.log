@@ -1,0 +1,398 @@
+조건 8개 x 10회, 결과: data/app/e5alt_r1_base_20261130_015015
+[1/8] shm norm_64K_c1 ... client[shm] id=0 norm 65536B c=1 W=1 r=1  mean=385.0us median=367.4us p99=684.3us max=875.2us  1947 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=1 W=1 r=2  mean=388.2us median=364.6us p99=644.8us max=849.2us  1939 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=1 W=1 r=3  mean=346.3us median=324.0us p99=617.4us max=3602.1us  2181 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=1 W=1 r=4  mean=353.3us median=342.0us p99=639.9us max=1006.8us  2128 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=1 W=1 r=5  mean=362.1us median=342.9us p99=622.8us max=877.0us  2088 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=1 W=1 r=6  mean=332.8us median=310.2us p99=635.5us max=945.9us  2283 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=1 W=1 r=7  mean=395.6us median=375.4us p99=722.7us max=3381.8us  1909 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=1 W=1 r=8  mean=353.1us median=330.8us p99=637.6us max=829.9us  2139 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=1 W=1 r=9  mean=370.0us median=349.3us p99=683.1us max=842.7us  2026 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=1 W=1 r=10  mean=385.7us median=373.4us p99=654.7us max=842.6us  1950 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=2200 bytes=144179200 mean_rms=0.1912 max_peak=0.5099 silent_runs=3356
+  client 1: chunks=2200 bytes=144179200 mean_rms=0.1912 max_peak=0.5096 silent_runs=3356
+  client 2: chunks=1100 bytes=72089600 mean_rms=0.1912 max_peak=0.5095 silent_runs=1678
+  client 3: chunks=1100 bytes=72089600 mean_rms=0.1912 max_peak=0.5097 silent_runs=1678
+  client 4: chunks=1100 bytes=72089600 mean_rms=0.1912 max_peak=0.5099 silent_runs=1678
+  client 5: chunks=1100 bytes=72089600 mean_rms=0.1912 max_peak=0.5096 silent_runs=1678
+  client 6: chunks=1100 bytes=72089600 mean_rms=0.1912 max_peak=0.5097 silent_runs=1678
+  client 7: chunks=1100 bytes=72089600 mean_rms=0.1912 max_peak=0.5096 silent_runs=1678
+server[shm] norm_64K_c1: chunks=11000 bytes=720896000 global=11000 bad=0 send_fail=0 dropped=0
+  utime=2343879us stime=801429us nvcsw=22162 nivcsw=313 VmRSS=14332kB VmHWM=14460kB
+6s
+[2/8] shm norm_64K_c2 ... client[shm] id=0 norm 65536B c=2 W=1 r=1  mean=476.7us median=446.2us p99=903.6us max=6027.6us  1597 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=2 W=1 r=1  mean=473.5us median=446.6us p99=901.5us max=1317.1us  1597 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=2 W=1 r=2  mean=516.2us median=493.2us p99=905.1us max=1099.8us  1470 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=2 W=1 r=2  mean=519.3us median=497.3us p99=935.9us max=3673.6us  1466 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=2 W=1 r=3  mean=677.9us median=614.8us p99=1677.0us max=6067.5us  1132 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=2 W=1 r=3  mean=670.7us median=607.3us p99=1483.4us max=6149.6us  1124 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=2 W=1 r=4  mean=584.7us median=532.0us p99=1123.5us max=5902.6us  1306 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=2 W=1 r=4  mean=590.3us median=531.9us p99=1231.2us max=5859.4us  1297 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=2 W=1 r=5  mean=544.4us median=525.7us p99=889.5us max=1438.5us  1397 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=2 W=1 r=5  mean=549.9us median=528.6us p99=931.7us max=2124.4us  1383 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=2 W=1 r=6  mean=514.8us median=486.1us p99=846.6us max=2629.2us  1469 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=2 W=1 r=6  mean=512.2us median=485.5us p99=848.4us max=1758.8us  1468 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=2 W=1 r=7  mean=550.3us median=533.0us p99=914.2us max=1465.5us  1375 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=2 W=1 r=7  mean=551.6us median=526.5us p99=903.3us max=5927.1us  1375 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=2 W=1 r=8  mean=508.1us median=486.0us p99=771.7us max=989.6us  1489 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=2 W=1 r=8  mean=510.7us median=492.4us p99=768.8us max=934.2us  1488 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=2 W=1 r=9  mean=663.0us median=574.1us p99=2126.8us max=4283.9us  1133 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=2 W=1 r=9  mean=670.8us median=575.4us p99=2142.1us max=4440.7us  1122 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=2 W=1 r=10  mean=467.2us median=449.6us p99=712.7us max=803.1us  1621 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=2 W=1 r=10  mean=469.4us median=452.5us p99=725.9us max=914.4us  1618 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=3300 bytes=216268800 mean_rms=0.1912 max_peak=0.5099 silent_runs=5034
+  client 1: chunks=3300 bytes=216268800 mean_rms=0.1912 max_peak=0.5096 silent_runs=5034
+  client 2: chunks=3300 bytes=216268800 mean_rms=0.1912 max_peak=0.5095 silent_runs=5034
+  client 3: chunks=3300 bytes=216268800 mean_rms=0.1912 max_peak=0.5097 silent_runs=5034
+  client 4: chunks=2200 bytes=144179200 mean_rms=0.1912 max_peak=0.5099 silent_runs=3356
+  client 5: chunks=2200 bytes=144179200 mean_rms=0.1912 max_peak=0.5096 silent_runs=3356
+  client 6: chunks=2200 bytes=144179200 mean_rms=0.1912 max_peak=0.5097 silent_runs=3356
+  client 7: chunks=2200 bytes=144179200 mean_rms=0.1912 max_peak=0.5096 silent_runs=3356
+server[shm] norm_64K_c2: chunks=22000 bytes=1441792000 global=22000 bad=0 send_fail=0 dropped=0
+  utime=6964170us stime=2247303us nvcsw=44132 nivcsw=2490 VmRSS=15484kB VmHWM=15612kB
+8s
+[3/8] shm norm_64K_c4 ... client[shm] id=0 norm 65536B c=4 W=1 r=1  mean=480.8us median=467.9us p99=819.3us max=1599.6us  1541 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=4 W=1 r=1  mean=492.2us median=466.3us p99=903.5us max=5725.7us  1536 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=4 W=1 r=1  mean=489.0us median=467.7us p99=856.5us max=5743.2us  1536 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=4 W=1 r=1  mean=497.0us median=474.6us p99=866.2us max=5564.2us  1530 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=4 W=1 r=2  mean=554.5us median=539.7us p99=900.7us max=1266.2us  1365 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=4 W=1 r=2  mean=554.7us median=536.4us p99=859.3us max=4964.8us  1369 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=4 W=1 r=2  mean=557.4us median=536.1us p99=924.9us max=1337.1us  1362 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=4 W=1 r=2  mean=553.8us median=536.9us p99=991.4us max=1837.1us  1358 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=4 W=1 r=3  mean=567.9us median=551.0us p99=973.1us max=2749.8us  1337 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=4 W=1 r=3  mean=572.1us median=555.4us p99=915.4us max=1637.9us  1328 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=4 W=1 r=3  mean=570.6us median=550.5us p99=985.9us max=1436.4us  1329 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=4 W=1 r=3  mean=570.0us median=551.9us p99=1081.7us max=1773.2us  1329 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=4 W=1 r=4  mean=574.5us median=552.6us p99=902.9us max=6412.2us  1321 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=4 W=1 r=4  mean=579.0us median=557.1us p99=914.1us max=5890.4us  1317 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=4 W=1 r=4  mean=578.9us median=556.1us p99=924.2us max=6062.9us  1317 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=4 W=1 r=4  mean=577.9us median=555.2us p99=958.8us max=5867.6us  1314 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=4 W=1 r=5  mean=554.2us median=543.0us p99=828.2us max=1348.5us  1370 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=4 W=1 r=5  mean=553.2us median=542.2us p99=855.5us max=1111.2us  1370 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=4 W=1 r=5  mean=551.6us median=537.1us p99=892.0us max=1414.3us  1369 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=4 W=1 r=5  mean=555.7us median=540.9us p99=909.8us max=1251.4us  1357 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=4 W=1 r=6  mean=527.4us median=514.8us p99=799.5us max=1199.2us  1435 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=4 W=1 r=6  mean=530.1us median=517.5us p99=812.9us max=1577.7us  1432 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=4 W=1 r=6  mean=529.6us median=516.6us p99=841.2us max=1053.5us  1432 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=4 W=1 r=6  mean=528.7us median=518.2us p99=825.1us max=949.6us  1428 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=4 W=1 r=7  mean=707.9us median=563.7us p99=3935.1us max=11271.6us  1072 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=4 W=1 r=7  mean=719.6us median=570.4us p99=3940.9us max=24572.5us  1064 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=4 W=1 r=7  mean=705.2us median=573.6us p99=3436.6us max=16986.2us  1061 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=4 W=1 r=7  mean=738.2us median=566.1us p99=5569.6us max=16811.3us  1056 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=4 W=1 r=8  mean=541.6us median=522.5us p99=898.8us max=1571.9us  1387 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=4 W=1 r=8  mean=549.2us median=533.6us p99=940.8us max=2544.6us  1386 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=4 W=1 r=8  mean=550.4us median=529.1us p99=1059.1us max=3788.0us  1383 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=4 W=1 r=8  mean=554.9us median=531.0us p99=942.5us max=6251.3us  1375 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=4 W=1 r=9  mean=528.5us median=513.0us p99=873.0us max=1297.0us  1435 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=4 W=1 r=9  mean=527.1us median=515.0us p99=820.6us max=1247.0us  1425 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=4 W=1 r=9  mean=533.1us median=521.4us p99=829.7us max=1519.2us  1418 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=4 W=1 r=9  mean=532.6us median=520.6us p99=905.5us max=1186.3us  1420 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=4 W=1 r=10  mean=504.2us median=495.9us p99=782.8us max=1070.5us  1492 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=4 W=1 r=10  mean=514.9us median=507.0us p99=793.5us max=1255.7us  1475 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=4 W=1 r=10  mean=510.7us median=501.2us p99=794.1us max=1084.5us  1484 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=4 W=1 r=10  mean=514.5us median=500.9us p99=775.1us max=1366.3us  1473 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5099 silent_runs=8390
+  client 1: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5096 silent_runs=8390
+  client 2: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5095 silent_runs=8390
+  client 3: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5097 silent_runs=8390
+  client 4: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5099 silent_runs=8390
+  client 5: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5096 silent_runs=8390
+  client 6: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5097 silent_runs=8390
+  client 7: chunks=5500 bytes=360448000 mean_rms=0.1912 max_peak=0.5096 silent_runs=8390
+server[shm] norm_64K_c4: chunks=44000 bytes=2883584000 global=44000 bad=0 send_fail=0 dropped=0
+  utime=14192549us stime=4201935us nvcsw=88662 nivcsw=7301 VmRSS=16908kB VmHWM=17036kB
+9s
+[4/8] shm norm_64K_c8 ... client[shm] id=6 norm 65536B c=8 W=1 r=1  mean=623.6us median=559.6us p99=1701.7us max=5367.0us  1232 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=1  mean=625.4us median=572.5us p99=1615.0us max=5696.0us  1242 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=1  mean=634.3us median=578.2us p99=1691.8us max=5442.1us  1214 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=1  mean=629.0us median=569.6us p99=1821.0us max=5842.6us  1213 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=1  mean=637.8us median=573.7us p99=1622.0us max=5528.0us  1210 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=1  mean=640.6us median=567.8us p99=1598.8us max=5356.5us  1208 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=1  mean=641.6us median=566.6us p99=1806.5us max=8663.5us  1190 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=1  mean=628.4us median=575.3us p99=1551.7us max=5446.5us  1199 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=2  mean=765.2us median=684.0us p99=1996.8us max=5375.2us  985 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=2  mean=762.0us median=689.6us p99=1913.0us max=6124.3us  993 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=2  mean=768.0us median=684.9us p99=2061.3us max=5962.6us  980 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=2  mean=788.1us median=678.1us p99=2282.0us max=5610.2us  979 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=2  mean=780.2us median=685.0us p99=2372.2us max=5385.1us  974 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=2  mean=776.3us median=687.9us p99=1882.1us max=8859.7us  967 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=2  mean=791.6us median=696.3us p99=2042.6us max=6037.2us  967 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=2  mean=776.6us median=687.3us p99=2185.8us max=8738.9us  980 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=3  mean=747.2us median=682.3us p99=1736.2us max=5376.4us  1021 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=3  mean=746.9us median=682.7us p99=1641.3us max=5980.3us  1023 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=3  mean=747.0us median=670.0us p99=1863.5us max=6002.6us  1019 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=3  mean=754.2us median=679.9us p99=2190.2us max=6146.5us  1019 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=3  mean=762.3us median=685.7us p99=1669.0us max=9455.7us  1002 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=3  mean=757.4us median=689.1us p99=1992.7us max=5502.3us  1010 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=3  mean=767.4us median=686.6us p99=1878.8us max=6045.2us  1005 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=3  mean=771.4us median=678.4us p99=2441.4us max=7144.0us  1004 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=4  mean=679.8us median=627.6us p99=1339.8us max=5018.0us  1124 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=4  mean=691.2us median=636.4us p99=1464.7us max=5066.7us  1109 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=4  mean=693.5us median=638.6us p99=1552.8us max=8758.2us  1100 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=4  mean=725.5us median=643.0us p99=2085.1us max=9042.8us  1083 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=4  mean=709.4us median=642.4us p99=1809.0us max=4881.1us  1090 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=4  mean=711.0us median=634.1us p99=2153.2us max=4747.2us  1078 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=4  mean=702.1us median=641.7us p99=1657.1us max=4771.9us  1088 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=4  mean=702.5us median=636.4us p99=1767.2us max=9293.6us  1104 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=5  mean=808.1us median=706.4us p99=1956.2us max=5795.4us  956 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=5  mean=812.2us median=711.6us p99=2194.1us max=6605.2us  942 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=5  mean=801.6us median=706.8us p99=1934.6us max=6513.7us  949 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=5  mean=794.1us median=699.9us p99=2108.9us max=7624.8us  948 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=5  mean=804.6us median=704.8us p99=2684.2us max=6534.2us  954 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=5  mean=804.2us median=701.3us p99=2376.8us max=6210.1us  937 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=5  mean=812.9us median=697.0us p99=2772.3us max=6872.1us  935 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=5  mean=814.7us median=703.8us p99=2431.7us max=6518.2us  934 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=6  mean=738.0us median=677.0us p99=1675.1us max=6690.6us  1028 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=6  mean=747.9us median=663.7us p99=1822.0us max=6101.1us  1029 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=6  mean=744.3us median=682.0us p99=1609.0us max=7532.4us  1025 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=6  mean=744.0us median=672.3us p99=1865.4us max=6571.4us  1013 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=6  mean=754.7us median=680.4us p99=1786.6us max=6740.2us  1022 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=6  mean=766.2us median=675.6us p99=1977.0us max=6012.3us  1011 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=6  mean=750.5us median=684.7us p99=1810.1us max=6479.3us  1021 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=6  mean=771.3us median=680.0us p99=1971.9us max=9891.5us  1009 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=7  mean=636.3us median=588.8us p99=1310.4us max=3591.9us  1178 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=7  mean=647.3us median=596.7us p99=1461.9us max=5803.2us  1182 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=7  mean=644.0us median=596.1us p99=1476.5us max=4534.5us  1165 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=7  mean=644.9us median=606.5us p99=1322.3us max=2468.6us  1163 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=7  mean=650.7us median=597.3us p99=1460.7us max=3811.2us  1159 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=7  mean=660.4us median=599.6us p99=2016.8us max=4800.4us  1162 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=7  mean=651.5us median=595.2us p99=1615.2us max=5815.9us  1166 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=7  mean=654.1us median=597.6us p99=1410.9us max=6823.2us  1164 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=8  mean=655.5us median=603.1us p99=1468.4us max=4640.3us  1168 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=8  mean=662.5us median=593.8us p99=1623.6us max=8647.6us  1155 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=8  mean=659.1us median=598.7us p99=1372.1us max=6092.2us  1148 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=8  mean=668.1us median=600.8us p99=1647.1us max=6177.7us  1146 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=8  mean=678.2us median=607.8us p99=1592.9us max=8405.5us  1141 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=8  mean=665.9us median=599.6us p99=1630.7us max=5083.3us  1131 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=8  mean=678.5us median=609.7us p99=1819.8us max=5263.2us  1128 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=8  mean=692.9us median=601.7us p99=2129.4us max=6315.6us  1123 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=9  mean=642.5us median=602.4us p99=1323.3us max=2371.0us  1176 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=9  mean=674.1us median=612.4us p99=1760.2us max=4570.6us  1160 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=9  mean=661.8us median=604.4us p99=1605.1us max=4785.2us  1162 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=9  mean=659.0us median=614.9us p99=1360.0us max=4577.6us  1165 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=9  mean=662.2us median=605.1us p99=1575.3us max=6295.1us  1156 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=9  mean=664.5us median=611.7us p99=1611.6us max=5996.5us  1147 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=9  mean=670.1us median=607.6us p99=2070.0us max=5710.4us  1150 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=9  mean=668.9us median=598.1us p99=1634.0us max=6240.7us  1148 chunk/s  sent=1100
+client[shm] id=4 norm 65536B c=8 W=1 r=10  mean=621.0us median=568.0us p99=1592.5us max=4532.5us  1234 chunk/s  sent=1100
+client[shm] id=2 norm 65536B c=8 W=1 r=10  mean=622.8us median=575.6us p99=1503.6us max=4748.5us  1223 chunk/s  sent=1100
+client[shm] id=0 norm 65536B c=8 W=1 r=10  mean=636.5us median=565.4us p99=1848.6us max=4787.8us  1215 chunk/s  sent=1100
+client[shm] id=7 norm 65536B c=8 W=1 r=10  mean=628.0us median=571.4us p99=1569.9us max=4612.5us  1219 chunk/s  sent=1100
+client[shm] id=5 norm 65536B c=8 W=1 r=10  mean=621.4us median=565.1us p99=1615.1us max=4490.6us  1221 chunk/s  sent=1100
+client[shm] id=3 norm 65536B c=8 W=1 r=10  mean=634.8us median=571.5us p99=1797.2us max=6448.6us  1204 chunk/s  sent=1100
+client[shm] id=1 norm 65536B c=8 W=1 r=10  mean=641.9us median=570.6us p99=1862.8us max=4549.5us  1200 chunk/s  sent=1100
+client[shm] id=6 norm 65536B c=8 W=1 r=10  mean=639.5us median=568.5us p99=1892.4us max=4822.2us  1192 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5099 silent_runs=16780
+  client 1: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5096 silent_runs=16780
+  client 2: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5095 silent_runs=16780
+  client 3: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5097 silent_runs=16780
+  client 4: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5099 silent_runs=16780
+  client 5: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5096 silent_runs=16780
+  client 6: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5097 silent_runs=16780
+  client 7: chunks=11000 bytes=720896000 mean_rms=0.1912 max_peak=0.5096 silent_runs=16780
+server[shm] norm_64K_c8: chunks=88000 bytes=5767168000 global=88000 bad=0 send_fail=0 dropped=0
+  utime=28212117us stime=5174408us nvcsw=81887 nivcsw=30731 VmRSS=19648kB VmHWM=19776kB
+12s
+[5/8] shm norm_256K_c1 ... client[shm] id=0 norm 262144B c=1 W=1 r=1  mean=781.5us median=736.3us p99=1367.5us max=1823.1us  944 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=1 W=1 r=2  mean=861.6us median=794.6us p99=1475.6us max=1891.9us  860 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=1 W=1 r=3  mean=790.1us median=743.2us p99=1395.8us max=1920.2us  937 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=1 W=1 r=4  mean=823.1us median=759.7us p99=1400.2us max=6713.5us  909 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=1 W=1 r=5  mean=802.4us median=751.9us p99=1504.2us max=1996.3us  925 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=1 W=1 r=6  mean=735.1us median=713.1us p99=1083.8us max=1717.4us  1000 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=1 W=1 r=7  mean=730.0us median=689.0us p99=1314.6us max=6223.9us  1019 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=1 W=1 r=8  mean=766.8us median=711.8us p99=1380.3us max=5795.6us  965 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=1 W=1 r=9  mean=682.3us median=671.6us p99=877.5us max=2254.5us  1079 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=1 W=1 r=10  mean=693.9us median=676.3us p99=954.2us max=1149.9us  1064 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=2200 bytes=576716800 mean_rms=0.2039 max_peak=0.5099 silent_runs=12366
+  client 1: chunks=2200 bytes=576716800 mean_rms=0.2040 max_peak=0.5096 silent_runs=12366
+  client 2: chunks=1100 bytes=288358400 mean_rms=0.2040 max_peak=0.5095 silent_runs=6183
+  client 3: chunks=1100 bytes=288358400 mean_rms=0.2040 max_peak=0.5097 silent_runs=6183
+  client 4: chunks=1100 bytes=288358400 mean_rms=0.2040 max_peak=0.5099 silent_runs=6183
+  client 5: chunks=1100 bytes=288358400 mean_rms=0.2040 max_peak=0.5096 silent_runs=6183
+  client 6: chunks=1100 bytes=288358400 mean_rms=0.2039 max_peak=0.5097 silent_runs=6183
+  client 7: chunks=1100 bytes=288358400 mean_rms=0.2039 max_peak=0.5096 silent_runs=6183
+server[shm] norm_256K_c1: chunks=11000 bytes=2883584000 global=11000 bad=0 send_fail=0 dropped=0
+  utime=6637907us stime=694126us nvcsw=22227 nivcsw=593 VmRSS=44552kB VmHWM=44680kB
+11s
+[6/8] shm norm_256K_c2 ... client[shm] id=1 norm 262144B c=2 W=1 r=1  mean=768.0us median=727.4us p99=1199.2us max=6196.0us  968 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=2 W=1 r=1  mean=767.5us median=727.0us p99=1166.1us max=6200.3us  968 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=2 W=1 r=2  mean=716.5us median=698.9us p99=1107.7us max=1214.0us  1035 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=2 W=1 r=2  mean=722.8us median=696.9us p99=1126.7us max=6118.7us  1023 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=2 W=1 r=3  mean=806.2us median=764.2us p99=1242.0us max=1797.2us  923 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=2 W=1 r=3  mean=817.1us median=771.8us p99=1270.1us max=2159.9us  911 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=2 W=1 r=4  mean=755.4us median=727.8us p99=1134.3us max=1338.6us  979 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=2 W=1 r=4  mean=763.2us median=736.2us p99=1147.7us max=1756.9us  971 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=2 W=1 r=5  mean=886.7us median=842.8us p99=1344.8us max=6187.0us  836 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=2 W=1 r=5  mean=900.2us median=836.1us p99=1487.5us max=6269.1us  826 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=2 W=1 r=6  mean=893.0us median=846.2us p99=1410.2us max=1891.7us  830 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=2 W=1 r=6  mean=913.5us median=860.9us p99=1423.8us max=6329.2us  817 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=2 W=1 r=7  mean=1095.1us median=1063.0us p99=2357.9us max=4417.1us  681 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=2 W=1 r=7  mean=1103.4us median=1075.6us p99=2382.4us max=6070.1us  676 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=2 W=1 r=8  mean=952.7us median=903.0us p99=1504.2us max=2493.8us  784 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=2 W=1 r=8  mean=953.7us median=896.6us p99=1519.8us max=6159.4us  783 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=2 W=1 r=9  mean=1006.1us median=976.9us p99=1628.6us max=3108.5us  739 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=2 W=1 r=9  mean=1015.1us median=992.1us p99=1545.2us max=2997.8us  731 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=2 W=1 r=10  mean=1008.4us median=977.2us p99=1542.3us max=4784.7us  740 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=2 W=1 r=10  mean=1014.7us median=983.3us p99=1506.2us max=5259.9us  736 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=3300 bytes=865075200 mean_rms=0.2039 max_peak=0.5099 silent_runs=18549
+  client 1: chunks=3300 bytes=865075200 mean_rms=0.2040 max_peak=0.5096 silent_runs=18549
+  client 2: chunks=3300 bytes=865075200 mean_rms=0.2040 max_peak=0.5095 silent_runs=18549
+  client 3: chunks=3300 bytes=865075200 mean_rms=0.2040 max_peak=0.5097 silent_runs=18549
+  client 4: chunks=2200 bytes=576716800 mean_rms=0.2040 max_peak=0.5099 silent_runs=12366
+  client 5: chunks=2200 bytes=576716800 mean_rms=0.2040 max_peak=0.5096 silent_runs=12366
+  client 6: chunks=2200 bytes=576716800 mean_rms=0.2039 max_peak=0.5097 silent_runs=12366
+  client 7: chunks=2200 bytes=576716800 mean_rms=0.2039 max_peak=0.5096 silent_runs=12366
+server[shm] norm_256K_c2: chunks=22000 bytes=5767168000 global=22000 bad=0 send_fail=0 dropped=0
+  utime=15511868us stime=1511288us nvcsw=42870 nivcsw=4037 VmRSS=46128kB VmHWM=46256kB
+14s
+[7/8] shm norm_256K_c4 ... client[shm] id=0 norm 262144B c=4 W=1 r=1  mean=1280.1us median=1237.9us p99=2232.5us max=3715.7us  580 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=4 W=1 r=1  mean=1281.8us median=1236.7us p99=2180.0us max=7541.3us  581 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=4 W=1 r=1  mean=1284.2us median=1250.0us p99=2055.3us max=6096.6us  579 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=4 W=1 r=1  mean=1298.2us median=1246.0us p99=2130.1us max=10975.0us  574 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=4 W=1 r=2  mean=1299.9us median=1256.7us p99=2134.7us max=3224.0us  569 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=4 W=1 r=2  mean=1311.4us median=1266.4us p99=2189.2us max=3874.1us  563 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=4 W=1 r=2  mean=1314.9us median=1264.4us p99=2459.8us max=3467.5us  565 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=4 W=1 r=2  mean=1315.8us median=1263.3us p99=2594.9us max=6950.7us  565 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=4 W=1 r=3  mean=1318.4us median=1248.8us p99=2321.6us max=7010.5us  564 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=4 W=1 r=3  mean=1321.1us median=1268.0us p99=2249.5us max=5717.0us  559 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=4 W=1 r=3  mean=1338.5us median=1281.9us p99=2475.0us max=6933.8us  555 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=4 W=1 r=3  mean=1332.4us median=1274.5us p99=2314.9us max=5923.1us  557 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=4 W=1 r=4  mean=1235.0us median=1217.4us p99=1980.5us max=6397.1us  603 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=4 W=1 r=4  mean=1237.3us median=1203.9us p99=2019.0us max=6550.5us  599 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=4 W=1 r=4  mean=1254.9us median=1223.3us p99=2126.5us max=5605.7us  595 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=4 W=1 r=4  mean=1260.5us median=1223.4us p99=2114.8us max=7729.1us  590 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=4 W=1 r=5  mean=1270.4us median=1225.2us p99=2097.9us max=4702.2us  583 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=4 W=1 r=5  mean=1276.8us median=1240.6us p99=2096.2us max=2597.7us  581 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=4 W=1 r=5  mean=1274.4us median=1235.2us p99=2161.7us max=2509.4us  581 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=4 W=1 r=5  mean=1280.8us median=1238.3us p99=2211.2us max=4658.0us  579 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=4 W=1 r=6  mean=1267.0us median=1245.4us p99=2000.8us max=2980.0us  585 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=4 W=1 r=6  mean=1287.7us median=1255.3us p99=2010.6us max=6508.9us  578 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=4 W=1 r=6  mean=1275.7us median=1257.0us p99=2004.9us max=3032.3us  579 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=4 W=1 r=6  mean=1281.6us median=1256.2us p99=2171.3us max=2776.4us  578 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=4 W=1 r=7  mean=1263.6us median=1234.9us p99=2073.0us max=7294.0us  587 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=4 W=1 r=7  mean=1274.3us median=1239.0us p99=2131.8us max=3961.7us  582 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=4 W=1 r=7  mean=1276.6us median=1242.9us p99=2084.7us max=4266.6us  581 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=4 W=1 r=7  mean=1274.6us median=1243.6us p99=1962.0us max=3926.2us  582 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=4 W=1 r=8  mean=1100.7us median=1082.3us p99=1560.8us max=1843.6us  670 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=4 W=1 r=8  mean=1108.6us median=1087.6us p99=1677.6us max=2045.4us  668 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=4 W=1 r=8  mean=1113.0us median=1091.3us p99=1712.3us max=2574.7us  664 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=4 W=1 r=8  mean=1118.5us median=1097.7us p99=1593.4us max=1735.3us  665 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=4 W=1 r=9  mean=1114.1us median=1091.3us p99=1640.0us max=3010.9us  667 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=4 W=1 r=9  mean=1116.1us median=1083.4us p99=1765.2us max=6228.5us  664 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=4 W=1 r=9  mean=1116.7us median=1089.1us p99=1794.8us max=6469.9us  661 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=4 W=1 r=9  mean=1126.8us median=1102.5us p99=1692.7us max=6993.8us  659 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=4 W=1 r=10  mean=1105.1us median=1085.1us p99=1726.2us max=2718.1us  668 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=4 W=1 r=10  mean=1108.4us median=1071.8us p99=1777.6us max=6175.0us  667 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=4 W=1 r=10  mean=1108.5us median=1079.3us p99=1698.5us max=4582.3us  665 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=4 W=1 r=10  mean=1109.4us median=1073.8us p99=1816.9us max=6605.4us  666 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=5500 bytes=1441792000 mean_rms=0.2039 max_peak=0.5099 silent_runs=30915
+  client 1: chunks=5500 bytes=1441792000 mean_rms=0.2040 max_peak=0.5096 silent_runs=30915
+  client 2: chunks=5500 bytes=1441792000 mean_rms=0.2040 max_peak=0.5095 silent_runs=30915
+  client 3: chunks=5500 bytes=1441792000 mean_rms=0.2040 max_peak=0.5097 silent_runs=30915
+  client 4: chunks=5500 bytes=1441792000 mean_rms=0.2040 max_peak=0.5099 silent_runs=30915
+  client 5: chunks=5500 bytes=1441792000 mean_rms=0.2040 max_peak=0.5096 silent_runs=30915
+  client 6: chunks=5500 bytes=1441792000 mean_rms=0.2039 max_peak=0.5097 silent_runs=30915
+  client 7: chunks=5500 bytes=1441792000 mean_rms=0.2039 max_peak=0.5096 silent_runs=30915
+server[shm] norm_256K_c4: chunks=44000 bytes=11534336000 global=44000 bad=0 send_fail=0 dropped=0
+  utime=42898534us stime=4112998us nvcsw=84358 nivcsw=15390 VmRSS=47572kB VmHWM=47700kB
+19s
+[8/8] shm norm_256K_c8 ... client[shm] id=0 norm 262144B c=8 W=1 r=1  mean=1796.3us median=1714.0us p99=3427.4us max=7712.0us  414 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=1  mean=1803.5us median=1720.2us p99=3698.2us max=6971.1us  412 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=1  mean=1803.7us median=1706.2us p99=3907.8us max=6182.9us  413 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=1  mean=1826.9us median=1732.0us p99=3861.6us max=5860.1us  411 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=1  mean=1823.9us median=1727.3us p99=4098.0us max=8034.8us  412 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=1  mean=1787.2us median=1707.9us p99=3397.7us max=6307.1us  412 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=1  mean=1803.5us median=1727.6us p99=3634.2us max=7794.0us  412 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=1  mean=1821.4us median=1728.6us p99=3605.8us max=5951.4us  409 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=2  mean=1738.9us median=1687.6us p99=3132.8us max=5628.0us  430 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=2  mean=1749.4us median=1691.6us p99=3416.8us max=9447.4us  429 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=2  mean=1762.9us median=1680.0us p99=3471.0us max=6692.6us  425 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=2  mean=1742.9us median=1700.3us p99=3005.8us max=6540.0us  428 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=2  mean=1758.2us median=1713.2us p99=3309.6us max=6091.1us  427 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=2  mean=1748.3us median=1682.9us p99=2968.8us max=8244.8us  427 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=2  mean=1742.5us median=1700.7us p99=3061.1us max=5701.5us  428 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=2  mean=1755.8us median=1694.2us p99=3673.3us max=6818.4us  423 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=3  mean=1872.5us median=1755.6us p99=4070.8us max=8385.0us  396 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=3  mean=1910.9us median=1773.6us p99=4338.5us max=8040.4us  394 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=3  mean=1922.9us median=1792.4us p99=4063.8us max=14204.3us  394 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=3  mean=1902.9us median=1789.8us p99=3945.0us max=8286.7us  393 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=3  mean=1894.4us median=1773.7us p99=4100.2us max=11025.2us  393 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=3  mean=1919.2us median=1782.9us p99=4281.9us max=17109.8us  393 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=3  mean=1908.1us median=1781.1us p99=4101.4us max=11275.8us  391 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=3  mean=1933.4us median=1771.1us p99=4956.3us max=9674.6us  390 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=4  mean=1818.4us median=1725.3us p99=3516.3us max=7400.9us  414 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=4  mean=1805.8us median=1722.0us p99=3263.1us max=6863.4us  415 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=4  mean=1799.1us median=1715.8us p99=3147.9us max=6786.7us  416 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=4  mean=1807.4us median=1705.7us p99=3559.8us max=7478.5us  415 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=4  mean=1788.1us median=1729.8us p99=3639.5us max=6247.2us  415 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=4  mean=1814.7us median=1718.3us p99=3816.9us max=6338.6us  412 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=4  mean=1825.8us median=1729.6us p99=3972.5us max=6495.6us  410 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=4  mean=1783.6us median=1719.5us p99=3118.6us max=6968.2us  413 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=5  mean=1873.8us median=1731.2us p99=4576.5us max=8573.0us  400 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=5  mean=1882.0us median=1751.0us p99=4053.0us max=8211.7us  398 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=5  mean=1900.1us median=1743.7us p99=5269.7us max=7344.2us  396 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=5  mean=1902.4us median=1745.9us p99=5015.6us max=13376.9us  396 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=5  mean=1892.2us median=1740.9us p99=4752.8us max=8089.0us  394 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=5  mean=1865.9us median=1759.5us p99=4070.3us max=7662.4us  395 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=5  mean=1886.9us median=1751.1us p99=4320.5us max=9166.3us  395 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=5  mean=1890.2us median=1735.2us p99=5181.1us max=7640.2us  395 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=6  mean=1771.2us median=1711.2us p99=3441.7us max=5234.5us  420 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=6  mean=1780.7us median=1717.0us p99=3465.7us max=4784.5us  421 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=6  mean=1805.1us median=1731.1us p99=3364.3us max=7158.7us  417 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=6  mean=1799.3us median=1735.5us p99=3512.5us max=6764.5us  417 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=6  mean=1800.2us median=1719.1us p99=3546.0us max=6374.4us  413 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=6  mean=1819.1us median=1730.3us p99=4143.9us max=7212.2us  416 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=6  mean=1827.1us median=1716.3us p99=4017.1us max=7013.5us  414 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=6  mean=1799.9us median=1723.8us p99=3562.4us max=7588.2us  413 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=7  mean=1859.8us median=1747.5us p99=4403.6us max=9220.2us  404 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=7  mean=1855.3us median=1746.6us p99=4163.5us max=7510.4us  403 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=7  mean=1823.2us median=1729.2us p99=3613.9us max=8014.6us  406 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=7  mean=1853.7us median=1748.2us p99=4032.9us max=7164.4us  402 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=7  mean=1856.8us median=1743.5us p99=3923.8us max=10056.8us  404 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=7  mean=1855.8us median=1747.7us p99=4007.7us max=11834.0us  402 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=7  mean=1874.7us median=1754.0us p99=4342.8us max=7826.8us  399 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=7  mean=1885.8us median=1764.0us p99=5041.1us max=10985.5us  399 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=8  mean=1734.3us median=1692.2us p99=2825.2us max=7303.8us  428 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=8  mean=1737.9us median=1684.4us p99=2940.6us max=6653.9us  430 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=8  mean=1753.9us median=1706.6us p99=2866.6us max=5487.4us  425 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=8  mean=1769.9us median=1725.0us p99=3322.1us max=7281.5us  425 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=8  mean=1772.9us median=1720.0us p99=3527.9us max=6531.4us  426 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=8  mean=1759.8us median=1705.0us p99=3017.7us max=5515.5us  424 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=8  mean=1764.2us median=1724.6us p99=3029.5us max=7792.9us  422 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=8  mean=1782.2us median=1711.3us p99=4020.9us max=7615.8us  421 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=9  mean=1809.4us median=1732.0us p99=3464.2us max=7618.0us  412 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=9  mean=1833.4us median=1729.9us p99=3940.7us max=7624.7us  409 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=9  mean=1836.6us median=1739.2us p99=3568.0us max=7032.1us  409 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=9  mean=1867.6us median=1758.0us p99=4982.6us max=10030.8us  409 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=9  mean=1819.8us median=1739.5us p99=3600.8us max=8177.9us  407 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=9  mean=1798.9us median=1722.3us p99=3512.7us max=7248.8us  410 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=9  mean=1818.3us median=1737.9us p99=3954.9us max=7474.0us  407 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=9  mean=1830.4us median=1745.3us p99=3749.1us max=7707.8us  405 chunk/s  sent=1100
+client[shm] id=0 norm 262144B c=8 W=1 r=10  mean=1949.5us median=1833.0us p99=4053.8us max=6898.4us  388 chunk/s  sent=1100
+client[shm] id=6 norm 262144B c=8 W=1 r=10  mean=1955.4us median=1817.2us p99=4782.6us max=8222.7us  388 chunk/s  sent=1100
+client[shm] id=7 norm 262144B c=8 W=1 r=10  mean=1955.5us median=1806.2us p99=4682.9us max=11814.8us  387 chunk/s  sent=1100
+client[shm] id=3 norm 262144B c=8 W=1 r=10  mean=1977.3us median=1814.6us p99=4550.8us max=13947.7us  384 chunk/s  sent=1100
+client[shm] id=4 norm 262144B c=8 W=1 r=10  mean=1957.8us median=1800.2us p99=5053.8us max=10441.8us  386 chunk/s  sent=1100
+client[shm] id=5 norm 262144B c=8 W=1 r=10  mean=1953.2us median=1814.5us p99=4943.2us max=8314.2us  385 chunk/s  sent=1100
+client[shm] id=2 norm 262144B c=8 W=1 r=10  mean=1974.2us median=1813.5us p99=5749.4us max=7412.3us  383 chunk/s  sent=1100
+client[shm] id=1 norm 262144B c=8 W=1 r=10  mean=1989.8us median=1815.4us p99=5251.5us max=13707.9us  382 chunk/s  sent=1100
+server[shm]: 준비됨 (Ctrl+C로 종료)
+  client 0: chunks=11000 bytes=2883584000 mean_rms=0.2039 max_peak=0.5099 silent_runs=61830
+  client 1: chunks=11000 bytes=2883584000 mean_rms=0.2040 max_peak=0.5096 silent_runs=61830
+  client 2: chunks=11000 bytes=2883584000 mean_rms=0.2040 max_peak=0.5095 silent_runs=61830
+  client 3: chunks=11000 bytes=2883584000 mean_rms=0.2040 max_peak=0.5097 silent_runs=61830
+  client 4: chunks=11000 bytes=2883584000 mean_rms=0.2040 max_peak=0.5099 silent_runs=61830
+  client 5: chunks=11000 bytes=2883584000 mean_rms=0.2040 max_peak=0.5096 silent_runs=61830
+  client 6: chunks=11000 bytes=2883584000 mean_rms=0.2039 max_peak=0.5097 silent_runs=61830
+  client 7: chunks=11000 bytes=2883584000 mean_rms=0.2039 max_peak=0.5096 silent_runs=61830
+server[shm] norm_256K_c8: chunks=88000 bytes=23068672000 global=88000 bad=0 send_fail=0 dropped=0
+  utime=96204753us stime=6929352us nvcsw=77950 nivcsw=47414 VmRSS=50272kB VmHWM=51368kB
+28s
+끝: 123초 (2분). 문제 있는 조건 0개 (checks.csv에서 client_fail, match, leftover_ipc 확인)
