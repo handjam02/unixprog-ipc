@@ -71,8 +71,8 @@ cleanipc:
 #   make tar       : 소스, 스크립트, 예측/판정, 요약 CSV (원자료 .gz 제외)
 #   make tar-full  : 위 + data/app/*/의 원자료 .gz (약 570MB)
 #   make tar-test  : make tar로 만든 파일을 임시 폴더에 풀어 make, 짧은 pipe/shm 실행까지 확인
-TAR_NAME ?= team7_ipc
-TAR_FILE  = $(TAR_NAME).tar.gz
+TAR_NAME ?= osproject_7
+TAR_FILE  = $(TAR_NAME).tar
 
 .PHONY: tar tar-full tar-test tar-check-clean
 
@@ -82,16 +82,16 @@ tar-check-clean:
 	  if [ -n "$$u" ]; then echo "git에 추가 안 된 파일이 있어 tar에서 빠짐:"; echo "$$u"; exit 1; fi
 
 tar: tar-check-clean
-	git ls-files -z | tar czf $(TAR_FILE) --transform 's,^,$(TAR_NAME)/,' --null -T -
+	git ls-files -z | tar cf $(TAR_FILE) --transform 's,^,$(TAR_NAME)/,' --null -T -
 	@ls -lh $(TAR_FILE)
 
 # -z/--null: 한글 파일 이름을 git이 따옴표로 감싸 내보내지 않게 NUL로 구분
 tar-full: tar-check-clean
-	{ git ls-files -z; ls data/app/*/*.gz | tr '\n' '\0'; } | tar czf $(TAR_NAME)_full.tar.gz --transform 's,^,$(TAR_NAME)/,' --null -T -
-	@ls -lh $(TAR_NAME)_full.tar.gz
+	{ git ls-files -z; ls data/app/*/*.gz | tr '\n' '\0'; } | tar cf $(TAR_NAME)_full.tar --transform 's,^,$(TAR_NAME)/,' --null -T -
+	@ls -lh $(TAR_NAME)_full.tar
 
 tar-test: tar
-	@d=$$(mktemp -d) && tar xzf $(TAR_FILE) -C $$d && cd $$d/$(TAR_NAME) && \
+	@d=$$(mktemp -d) && tar xf $(TAR_FILE) -C $$d && cd $$d/$(TAR_NAME) && \
 	  $(MAKE) -s >/dev/null && ls app/server_pipe app/client_pipe app/server_shm app/client_shm >/dev/null && \
 	  echo "빌드 OK ($$d/$(TAR_NAME))" && \
 	  for i in pipe shm; do \

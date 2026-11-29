@@ -68,8 +68,8 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
   make tsan       경쟁 상태 검사용 빌드 (-fsanitize=thread), app/*_tsan
   make cleanipc   비정상 종료로 남은 IPC 자원 삭제 (7절)
   make clean      실행 파일 삭제
-  make tar        제출용 tar: team7_ipc.tar.gz (git이 추적하는 파일. 측정 원자료 .gz 제외)
-  make tar-full   위 + 측정 원자료 .gz (약 570MB): team7_ipc_full.tar.gz
+  make tar        제출용 tar: osproject_7.tar (안내문 규칙 tar cvf osproject_조번호.tar. git이 추적하는 파일, 측정 원자료 .gz 제외)
+  make tar-full   위 + 측정 원자료 .gz (약 570MB): osproject_7_full.tar
   make tar-test   make tar 결과를 임시 폴더에 풀어 make하고 pipe/shm을 짧게 실행해 확인
 
 컴파일 옵션: -O2 -g -Wall -Wextra -std=gnu11 -pthread
