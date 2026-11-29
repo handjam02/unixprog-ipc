@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""plot.py -- 보고서 그림을 다시 그린다 (figures/fig2-1.png ... fig6-9.png)
+"""plot.py -- 보고서 그림을 다시 그린다 (figures/fig2-1.png ... fig6-10.png)
 
     python3 scripts/plot.py        (저장소 맨 위 폴더에서 실행)
 
@@ -485,6 +485,48 @@ def fig6_9():
     save(fig, "fig6-9")
 
 
+def fig6_10():
+    """그림 6-10: E5 번갈아 다시 측정 (scripts/run_e5alt.sh). 회차별 지연 중앙값, 기존판 vs 개선판
+    지연 = 같은 실행 안 클라이언트별 중앙값의 중앙값 -> 실행들의 중앙값 (scripts/e5alt_sum.py와 같음)
+    1·3·5회차는 기존판을, 2·4회차는 개선판을 먼저 쟀다"""
+    lat = defaultdict(dict)                       # (size, clients) -> {(회차, 판): µs}
+    for d in sorted(glob.glob("data/app/e5alt_r*_*")):
+        name = os.path.basename(d)                # e5alt_r1_base_20261130_015015
+        r, v = int(name.split("_")[1][1:]), name.split("_")[2]
+        runs = defaultdict(lambda: defaultdict(list))
+        for x in read_csv(f"{d}/client_summary.csv"):
+            runs[(int(x["size"]), int(x["clients"]))][x["run"]].append(float(x["median_us"]))
+        for k, rs in runs.items():
+            lat[k][(r, v)] = st.median(st.median(cs) for cs in rs.values())
+    if not lat:
+        raise SystemExit("결과 폴더 없음: data/app/e5alt_r*")
+    rounds = sorted({r for k in lat for (r, _) in lat[k]})
+    look = {"base": dict(color="tab:gray", marker="o", label="기존판 (복사 후 처리)"),
+            "inplace": dict(color="tab:green", marker="D", label="개선판 (제자리 처리)")}
+    fig, axes = plt.subplots(2, 4, figsize=(18, 8.5))
+    for i, size in enumerate([65536, 262144]):
+        for j, c in enumerate(CLIENTS):
+            ax, L = axes[i][j], lat[(size, c)]
+            for v in ["base", "inplace"]:
+                ax.plot(rounds, [L[(r, v)] for r in rounds], linewidth=1.5, **look[v])
+            ch = st.median(100 * (L[(r, "inplace")] / L[(r, "base")] - 1) for r in rounds)
+            win = sum(L[(r, "inplace")] < L[(r, "base")] for r in rounds)
+            res = f"지연 {ch:+.0f}%, 개선판 빠름 {win}/{len(rounds)}" if win >= 4 else f"판단 못 함 ({win}/{len(rounds)})"
+            ax.set_title(f"{SIZE_NAME[size]}, 클라이언트 {c}: {res}", fontsize=11)
+            ax.set_xticks(rounds, [f"{r}\n{'기존 먼저' if r % 2 else '개선 먼저'}" for r in rounds],
+                          fontsize=8)
+            ax.grid(alpha=0.3)
+            lo = min(L.values()); hi = max(L.values())
+            ax.set_ylim(lo - 0.15 * (hi - lo) - 5, hi + 0.15 * (hi - lo) + 5)
+            if j == 0:
+                ax.set_ylabel("요청 지연 중앙값 (µs)")
+            if i == 1:
+                ax.set_xlabel("회차 (먼저 잰 판)")
+    axes[0][0].legend(fontsize=8)
+    fig.suptitle("E5 번갈아 다시 측정: 공유 메모리, 정규화 모드, 회차마다 조건당 10번", fontsize=13)
+    save(fig, "fig6-10")
+
+
 def fig6_6():
     """그림 6-6: E3 워커 수, 정규화 256KB 클라이언트 8"""
     W = [1, 2, 4, 8]
@@ -562,6 +604,7 @@ def main():
     fig6_7()
     fig6_8()
     fig6_9()
+    fig6_10()
     print("저장:", sorted(os.listdir(OUT)))
 
 
