@@ -1,0 +1,21 @@
+source,ipc,size,median_us
+phase1 ping-pong,pipe,16384,40.698
+phase1 ping-pong,pipe,262144,439.275
+phase1 ping-pong,shm,16384,41.599
+phase1 ping-pong,shm,262144,77.948
+app norm,pipe,4096,110.78
+app norm,shm,4096,110.983
+app norm,pipe,16384,144.09699999999998
+app norm,shm,16384,133.10250000000002
+app norm,pipe,65536,425.563
+app norm,shm,65536,297.1075
+app norm,pipe,262144,1539.374
+app norm,shm,262144,667.0315
+app stats,pipe,4096,102.0605
+app stats,shm,4096,103.001
+app stats,pipe,16384,131.11950000000002
+app stats,shm,16384,117.596
+app stats,pipe,65536,325.4785
+app stats,shm,65536,244.45299999999997
+app stats,pipe,262144,749.461
+app stats,shm,262144,646.5065

@@ -1,0 +1,9 @@
+variant,msg_size,clients,msgs_per_sec_median
+shm ring 16,64,1,1485382.7
+shm ring 16,1024,1,865609.1
+shm ring 256,64,1,1509315.8
+shm ring 256,1024,1,1355449.8
+pipe,64,1,1533298.6
+pipe,1024,1,987189.2
+shm ring 4 (main run),64,1,117242.2
+shm ring 4 (main run),1024,1,95879.5

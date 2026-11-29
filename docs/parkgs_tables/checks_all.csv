@@ -1,0 +1,12 @@
+exp,dir,conditions,client_fail,match_all,leftover_ipc,bad_rsp,seconds
+e0,e0_20261127_230125,64,0,True,0,0,1469
+e1_per,e1_per_20261128_024530,8,0,True,0,0,437
+e1_table,e1_table_20261128_025303,8,0,True,0,0,415
+e2_rw_k1,e2_rw_k1_20261128_030051,4,0,True,0,0,66
+e2_rw_k8,e2_rw_k8_20261128_030342,4,0,True,0,0,63
+e2_rw_k64,e2_rw_k64_20261128_030611,4,0,True,0,0,75
+e2_mx_k1,e2_mx_k1_20261128_030205,4,0,True,0,0,89
+e2_mx_k8,e2_mx_k8_20261128_030453,4,0,True,0,0,70
+e2_mx_k64,e2_mx_k64_20261128_030735,4,0,True,0,0,66
+e5_base,e5_base_20261128_010803,16,0,True,0,0,461
+e5_inplace,e5_inplace_20261128_011618,16,0,True,0,0,429
