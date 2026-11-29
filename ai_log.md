@@ -85,7 +85,14 @@
 | `ai_chats/cc_47647f28.txt` | 47647f28 (11/27~29) | 11/27 ipc_shm.c, run_app.sh / 11/28 E5, strace, 측정·분석, Ctrl+C / 11/29 그래프 |
 | `ai_chats/cc_ac80f4ee.txt` | ac80f4ee (11/29) | 11/29 문서 |
 
-세션 대응은 `~/.claude/projects/-home-jaemin-osproject/*.jsonl`에서 1절 프롬프트를 찾아 확인했다. 각 세션에서 `/export`로 내보내 위 파일 이름으로 저장한다.
+세션 대응은 `~/.claude/projects/-home-jaemin-osproject/*.jsonl`에서 1절 프롬프트를 찾아 확인했다. 11/29에 세 세션을 `/export`로 내보냈다.
+
+`/export`는 마지막 자동 압축 뒤의 대화만 담는다. 045bbfd1과 47647f28은 대화가 길어 중간에 압축됐으므로, 같은 jsonl에서 사용자 메시지와 Claude 답만 시간순으로 뽑은 전체판을 함께 둔다(도구 실행 내용과 시스템 메시지는 뺌).
+
+| 전체판 | 세션 | 담긴 범위 |
+|---|---|---|
+| `ai_chats/cc_045bbfd1_full.txt` | 045bbfd1 | 11/27 뼈대 질문부터 gh 설치까지 (`ipc_pipe.c`, readme 포함) |
+| `ai_chats/cc_47647f28_full.txt` | 47647f28 | 11/27 `ipc_shm.c`부터 11/29 그래프까지 (`run_app.sh`, E5, 판정표, E3, 코드 정리 포함) |
 
 ### 4.2 claude.ai 프로젝트 (화면 캡처)
 
