@@ -175,6 +175,7 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
     E5 번갈아 다시 측정       scripts/run_e5alt.sh 5 10   (64K/256K, 기존판과 제자리 처리를 5회차 번갈아,
                               회차마다 먼저 재는 판을 바꿈. 결과 data/app/e5alt_r<회차>_<base|inplace>_*)
                               python3 scripts/e5alt_sum.py   (회차별 변화율, 5회차 중앙값, 순서별 비교)
+                              python3 scripts/e5alt_seg.py   (서버 구간별 비교, 원자료 .gz 필요 -> data/app/e5alt_segments.csv)
     strace                  scripts/run_strace.sh
   판정표 (predictions/judgement.md의 E0 표)
   $ python3 scripts/judge_e0.py data/app/e0_20261127_230125
