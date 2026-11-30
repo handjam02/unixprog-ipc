@@ -176,6 +176,10 @@ pipe 버전과 shared memory 버전을 만들고 성능을 비교한다.
                               회차마다 먼저 재는 판을 바꿈. 결과 data/app/e5alt_r<회차>_<base|inplace>_*)
                               python3 scripts/e5alt_sum.py   (회차별 변화율, 5회차 중앙값, 순서별 비교)
                               python3 scripts/e5alt_seg.py   (서버 구간별 비교, 원자료 .gz 필요 -> data/app/e5alt_segments.csv)
+    E5 식혀서 다시 측정       scripts/run_e5cool.sh 8 10 60   (256K 클라이언트 8개만, 판마다 60초 쉬고 8회차 번갈아.
+                              결과 data/app/e5cool_*, 정리는 python3 scripts/e5alt_sum.py data/app/e5cool_<시각>)
+    1단계 추가 실험 C         scripts/run_wakeup.sh   (1단계 왕복 지연을 그냥 / 모든 CPU에 nice 19 바쁜 루프를 돌린 상태로
+                              3회차 번갈아. 결과 phase1/results/extra/wakeup_*, 정리는 python3 scripts/wakeup_sum.py <폴더>)
     strace                  scripts/run_strace.sh
   판정표 (predictions/judgement.md의 E0 표)
   $ python3 scripts/judge_e0.py data/app/e0_20261127_230125

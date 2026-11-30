@@ -1,0 +1,2 @@
+ipc,label,workers,qcap,K,client_lock,global_lock,chunks,bytes,global_chunks,bad,send_fail,dropped,utime_us,stime_us,nvcsw,nivcsw,vmrss_kb,vmhwm_kb
+shm,norm_256K_c8,4,16,8,per,rwlock,88000,23068672000,88000,0,0,0,89356848,4067205,83431,47624,41412,41540
